@@ -25,7 +25,7 @@ rev(FILE *fp)
 		lf = n && line[n - 1] == '\n';
 		i = n -= lf;
 		for (n = 0; i--;) {
-			if (UTF8_POINT(line[i])) {
+			if (!UTF8_POINT(line[i])) {
 				n++;
 			} else {
 				fwrite(line + i, 1, n + 1, stdout);
